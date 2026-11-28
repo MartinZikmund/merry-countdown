@@ -568,6 +568,12 @@
   <data name="DisplayRotate" xml:space="preserve">
     <value>Měnit obrázek každých 30 minut</value>
   </data>
+  <data name="DisplayShowFact" xml:space="preserve">
+    <value>Ukazovat zajímavost pod odpočtem</value>
+  </data>
+  <data name="DisplayShowWishes" xml:space="preserve">
+    <value>Ukazovat, kolik má kdo přání</value>
+  </data>
   <data name="DisplayAutostart" xml:space="preserve">
     <value>V&#382;dy za&#269;&#237;t na rodinn&#233; obrazovce</value>
   </data>
@@ -729,6 +735,9 @@
   </data>
   <data name="DisplayHint" xml:space="preserve">
     <value>Zav&#345;ete kl&#225;vesou Esc nebo Zp&#283;t. &#352;ipky m&#283;n&#237; obr&#225;zek.</value>
+  </data>
+  <data name="DisplayHintTouch" xml:space="preserve">
+    <value>Zavřete křížkem. Jiný obrázek vyberete tlačítkem vedle.</value>
   </data>
   <data name="CompactOverlay" xml:space="preserve">
     <value>Malé okno navrchu</value>

@@ -80,6 +80,12 @@ public partial class DisplayViewModel : ViewModelBase
     public partial string Today { get; set; } = "";
 
     [ObservableProperty]
+    public partial bool ShowsFact { get; set; }
+
+    [ObservableProperty]
+    public partial bool ShowsWishes { get; set; }
+
+    [ObservableProperty]
     public partial double DriftX { get; set; }
 
     [ObservableProperty]
@@ -127,6 +133,8 @@ public partial class DisplayViewModel : ViewModelBase
         Clock = now.ToString("t", CultureInfo.CurrentCulture);
         Today = now.ToString("M", CultureInfo.CurrentCulture);
         DailyFact = _library.DailyFact(now);
+        ShowsFact = settings.DisplayShowsFact;
+        ShowsWishes = settings.DisplayShowsWishes;
 
         var angle = (_secondsRunning % DriftPeriodSeconds) * Math.Tau / DriftPeriodSeconds;
         DriftX = Math.Sin(angle) * DriftRange;

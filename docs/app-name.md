@@ -1,7 +1,8 @@
 # The app's name
 
 English: **Merry Countdown**. Czech: **Čekání na Vánoce**. A Czech user should see the same name in the
-title bar, under the icon, in the Start menu and in the share sheet. This page says where each one lives.
+title bar, in the Start menu and in the share sheet. Under the iPhone icon there is room for a short label only:
+**Countdown** and **Vánoce**. This page says where each one lives.
 
 Display text only. The package identity, the product id and the reserved Store name do not change.
 
@@ -12,11 +13,11 @@ Display text only. The package identity, the product id and the reserved Store n
 | In-app title, Settings card, full-version title | `ApplicationName` and `FullVersionTitle` in `Strings/{en,cs}/Resources.resw` | The window title and title bar use `ApplicationName`. |
 | Windows: Start, taskbar, Settings > Apps | `ApplicationName` in the same resw files | Copied into the package at build time, see below. |
 | Android launcher label | `Platforms/Android/Resources/values{,-cs}/Strings.xml` | `Label = "@string/ApplicationName"` in `Main.Android.cs`. |
-| iOS home screen | `CFBundleDisplayName` in `Platforms/iOS/Resources/{en,cs}.lproj/InfoPlist.strings` | `CFBundleName` is the same name. Apple suggests under 16 characters; `Čekání na Vánoce` is exactly 16. |
+| iOS home screen | `CFBundleDisplayName` in `Platforms/iOS/Resources/{en,cs}.lproj/InfoPlist.strings` | The short label, see [Length](#length). `CFBundleName` is the full name. |
 | `ApplicationTitle` in `MerryCountdown.csproj` | English only | Desktop and WebAssembly use it. They have no per-language display name. |
 | Store titles | Partner Center, Play Console, App Store Connect | Not in this repo, see the last section. |
 
-Change the Czech name in all of the first four rows. `AppNameTests` fails if they drift apart.
+Change the Czech name in all of the first four rows (on iOS, `CFBundleName`). `AppNameTests` fails if they drift apart.
 
 ## How Windows gets a localized name
 
@@ -56,8 +57,12 @@ The Czech iOS file is UTF-8, not ASCII, because of the accented letters.
 
 ## Length
 
-`Čekání na Vánoce` is 16 characters. Under a phone icon the launcher shortens it (about 12 characters show). It is
-shorter than the earlier names, which fitted the Windows title bar at 560 DIPs wide next to the DEV badge.
+`Čekání na Vánoce` is 16 characters and `Merry Countdown` 15. Both fit the Windows title bar at 560 DIPs wide next to the
+DEV badge.
+
+Under an iPhone icon about 12 characters fit. iOS first removes the spaces from a longer label and then cuts it off,
+so the full names showed as "MerryCountd…". The iOS home screen gets its own short label, **Countdown** and
+**Vánoce**, and `AppNameTests` keeps it at 12 characters or fewer.
 
 ## Manual follow-ups (outside the repo)
 

@@ -1,4 +1,4 @@
-/* App icon label - displayed under the app icon on home screen */
-"CFBundleDisplayName" = "Čekání na Vánoce";
+/* Label under the home-screen icon: iOS drops the spaces from a longer one, then cuts it off */
+"CFBundleDisplayName" = "Vánoce";
 /* Short name: the full name is 16 characters, one over what Apple suggests */
 "CFBundleName" = "Čekání na Vánoce";
