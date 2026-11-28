@@ -18,6 +18,8 @@ One page per topic. Keep it that way — see [`.claude/rules/docs.md`](../.claud
 - [dialogs.md](./dialogs.md) — how every dialog gets the app look and the chosen theme, and why its template is a copy.
 - [door-content.md](./door-content.md) — what is behind the doors, the rules for jokes, facts and videos, and Czech typography.
 - [door-wall.md](./door-wall.md) — how the 24 doors are drawn, opened and fitted to the screen.
+- [family-display.md](./family-display.md) — the full-screen mode for a TV or phone: how it fits landscape and portrait screens, the safe area, and the fun fact and wishes options.
+- [ios-renderer.md](./ios-renderer.md) — why the iOS head draws through WebGPU instead of Skia, what was measured, and how to switch back.
 - [json-aot-serialization.md](./json-aot-serialization.md) — `JsonSerializerContext` conventions for AOT-safe, trim-safe JSON serialization.
 - [keep-screen-on.md](./keep-screen-on.md) — the setting that stops the screen sleeping, how it combines with Family Display and window visibility, and what each head uses.
 - [localization.md](./localization.md) — adding strings, plural forms for counted things, names in Czech, and the Czech house style.
@@ -36,8 +38,9 @@ One page per topic. Keep it that way — see [`.claude/rules/docs.md`](../.claud
 ## Release
 
 - [android-packaging.md](./android-packaging.md) — building the Google Play `.aab`, the first manual upload, signing secrets and the version code.
+- [ios-packaging.md](./ios-packaging.md) — building the App Store `.ipa`, TestFlight uploads, signing secrets and the Xcode version.
 - [store-art.md](./store-art.md) — the screenshot and key art templates, how to capture the app for them, and `render.py`.
-- [store-listing.md](./store-listing.md) — the store text in English and Czech, and how the Microsoft Store and Google Play graphics are made.
+- [store-listing.md](./store-listing.md) — the store text in English and Czech, and how the Microsoft Store, Google Play and App Store graphics are made.
 - [store-setup.md](./store-setup.md) — what to create in each store before the full version can be sold, and how to test the paywall without one.
 - [versioning.md](./versioning.md) — the Dev/Prod channel model, git-height versions, side-by-side identity.
 - [versioning-migration.md](./versioning-migration.md) — applying that model to an existing app.

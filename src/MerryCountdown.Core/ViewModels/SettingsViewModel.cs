@@ -63,6 +63,8 @@ public partial class SettingsViewModel : ViewModelBase
             CalmMotion = settings.CalmMotion;
             SoundEnabled = settings.SoundEnabled;
             DisplayRotatesScenes = settings.DisplayRotatesScenes;
+            DisplayShowsFact = settings.DisplayShowsFact;
+            DisplayShowsWishes = settings.DisplayShowsWishes;
             StartInFamilyDisplay = settings.StartInFamilyDisplay;
         }
         finally
@@ -89,6 +91,12 @@ public partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial bool DisplayRotatesScenes { get; set; }
+
+    [ObservableProperty]
+    public partial bool DisplayShowsFact { get; set; }
+
+    [ObservableProperty]
+    public partial bool DisplayShowsWishes { get; set; }
 
     [ObservableProperty]
     public partial bool StartInFamilyDisplay { get; set; }
@@ -128,6 +136,10 @@ public partial class SettingsViewModel : ViewModelBase
     partial void OnSoundEnabledChanged(bool value) => UpdateSettings(s => s.SoundEnabled = value);
 
     partial void OnDisplayRotatesScenesChanged(bool value) => UpdateSettings(s => s.DisplayRotatesScenes = value);
+
+    partial void OnDisplayShowsFactChanged(bool value) => UpdateSettings(s => s.DisplayShowsFact = value);
+
+    partial void OnDisplayShowsWishesChanged(bool value) => UpdateSettings(s => s.DisplayShowsWishes = value);
 
     partial void OnStartInFamilyDisplayChanged(bool value) => UpdateSettings(s => s.StartInFamilyDisplay = value);
 

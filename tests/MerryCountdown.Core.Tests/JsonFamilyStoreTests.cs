@@ -32,6 +32,17 @@ public class JsonFamilyStoreTests
     }
 
     [TestMethod]
+    public void Load_DataSavedBeforeTheDisplayOptions_ShowsTheFactButNotTheWishes()
+    {
+        File.WriteAllText(Path.Combine(_directory, "family.json"), """{ "Settings": { "Snow": "Gentle" } }""");
+
+        var settings = new JsonFamilyStore(_directory).Load().Settings;
+
+        settings.DisplayShowsFact.Should().BeTrue();
+        settings.DisplayShowsWishes.Should().BeFalse();
+    }
+
+    [TestMethod]
     public void Load_MissingFile_GivesFreshData()
     {
         new JsonFamilyStore(_directory).Load().Kids.Should().BeEmpty();

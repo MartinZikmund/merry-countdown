@@ -144,6 +144,12 @@ public sealed class FamilySettings
 
     public bool DisplayRotatesScenes { get; set; } = true;
 
+    /// <summary>The day's fun fact under the sign on the Family Display.</summary>
+    public bool DisplayShowsFact { get; set; } = true;
+
+    /// <summary>Each kid's wish count along the bottom of the Family Display.</summary>
+    public bool DisplayShowsWishes { get; set; }
+
     public bool StartInFamilyDisplay { get; set; }
 
     public bool UsesPhotos { get; set; }
