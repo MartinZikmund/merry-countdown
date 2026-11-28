@@ -11,6 +11,11 @@ public class AppNameTests
     private const string EnglishName = "Merry Countdown";
     private const string CzechName = "Čekání na Vánoce";
 
+    // iOS drops the spaces from a longer label under the icon, then cuts it off.
+    private const string EnglishHomeScreenName = "Countdown";
+    private const string CzechHomeScreenName = "Vánoce";
+    private const int HomeScreenMaxLength = 12;
+
     [TestMethod]
     public void ApplicationName_InEnglishResources_IsMerryCountdown() =>
         ReadResw("en", "ApplicationName").Should().Be(EnglishName);
@@ -35,10 +40,23 @@ public class AppNameTests
     }
 
     [TestMethod]
-    public void IosDisplayName_PerLanguage_MatchesTheAppName()
+    public void IosDisplayName_PerLanguage_IsTheShortHomeScreenLabel()
     {
-        IosValue("en", "CFBundleDisplayName").Should().Be(EnglishName);
-        IosValue("cs", "CFBundleDisplayName").Should().Be(CzechName);
+        IosValue("en", "CFBundleDisplayName").Should().Be(EnglishHomeScreenName);
+        IosValue("cs", "CFBundleDisplayName").Should().Be(CzechHomeScreenName);
+    }
+
+    [TestMethod]
+    [DataRow("en")]
+    [DataRow("cs")]
+    public void IosDisplayName_PerLanguage_FitsUnderTheIcon(string lang) =>
+        IosValue(lang, "CFBundleDisplayName").Length.Should().BeLessThanOrEqualTo(HomeScreenMaxLength);
+
+    [TestMethod]
+    public void IosBundleName_PerLanguage_MatchesTheAppName()
+    {
+        IosValue("en", "CFBundleName").Should().Be(EnglishName);
+        IosValue("cs", "CFBundleName").Should().Be(CzechName);
     }
 
     [TestMethod]
