@@ -68,17 +68,46 @@ public class SettingsViewModelTests
         viewModel.KeepScreenOn.Should().BeTrue();
     }
 
+    [TestMethod]
+    public void OnNavigatedTo_ShowsTheSavedFamilyDisplayOptions()
+    {
+        FamilyService family = new(new FakeFamilyStore(), "en-US");
+        family.Settings.DisplayShowsFact = false;
+        family.Settings.DisplayShowsWishes = true;
+        var viewModel = CreateViewModel(worktreeName: null, family: family);
+
+        viewModel.OnNavigatedTo(null);
+
+        viewModel.DisplayShowsFact.Should().BeFalse();
+        viewModel.DisplayShowsWishes.Should().BeTrue();
+    }
+
+    [TestMethod]
+    public void FamilyDisplayOptions_WhenToggled_AreSaved()
+    {
+        FamilyService family = new(new FakeFamilyStore(), "en-US");
+        var viewModel = CreateViewModel(worktreeName: null, family: family);
+        viewModel.OnNavigatedTo(null);
+
+        viewModel.DisplayShowsFact = false;
+        viewModel.DisplayShowsWishes = true;
+
+        family.Settings.DisplayShowsFact.Should().BeFalse();
+        family.Settings.DisplayShowsWishes.Should().BeTrue();
+    }
+
     private static SettingsViewModel CreateViewModel(
         string? worktreeName,
         IDictionary<string, string>? strings = null,
-        FakeScreenWake? screenWake = null) =>
+        FakeScreenWake? screenWake = null,
+        FamilyService? family = null) =>
         new(
             new FakeStringLocalizer(strings),
             new FakeAppPreferences(),
             new FakeThemeManager(),
             new FakePreferences(),
             new FakeApplication { WorktreeName = worktreeName },
-            new FamilyService(new FakeFamilyStore(), "en-US"),
+            family ?? new FamilyService(new FakeFamilyStore(), "en-US"),
             new FakeGate(),
             new FakeNavigation(),
             new FakeDisplayMode(),

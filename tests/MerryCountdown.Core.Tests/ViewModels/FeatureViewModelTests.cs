@@ -361,6 +361,29 @@ public class DisplayViewModelTests
     }
 
     [TestMethod]
+    public void NewFamily_ShowsTheFactButNotTheWishes()
+    {
+        var (vm, _, _, _) = Create(new DateTime(2026, 11, 5));
+
+        vm.ShowsFact.Should().BeTrue();
+        vm.ShowsWishes.Should().BeFalse();
+    }
+
+    [TestMethod]
+    public void ShowsFactAndWishes_FollowTheSettings()
+    {
+        var (vm, family, ticker, _) = Create(new DateTime(2026, 11, 5));
+        vm.Start();
+
+        family.Settings.DisplayShowsFact = false;
+        family.Settings.DisplayShowsWishes = true;
+        ticker.Fire();
+
+        vm.ShowsFact.Should().BeFalse();
+        vm.ShowsWishes.Should().BeTrue();
+    }
+
+    [TestMethod]
     public void Scene_StaysPutWhenRotationIsOff()
     {
         var (vm, family, ticker, _) = Create(new DateTime(2026, 11, 5));
