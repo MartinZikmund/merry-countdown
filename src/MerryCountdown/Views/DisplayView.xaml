@@ -41,18 +41,39 @@
                         <TranslateTransform X="{x:Bind ViewModel.DriftX, Mode=OneWay}" Y="{x:Bind ViewModel.DriftY, Mode=OneWay}" />
                     </Grid.RenderTransform>
 
-                    <!--  Raised a little so the drift never lifts the ropes off the top of the screen.  -->
-                    <Viewbox
-                        x:Name="SignBox"
-                        Width="1000"
-                        MaxHeight="560"
-                        VerticalAlignment="Top"
-                        Stretch="Uniform">
-                        <Viewbox.RenderTransform>
-                            <TranslateTransform Y="-24" />
-                        </Viewbox.RenderTransform>
-                        <controls:CountdownSign CalmMotion="{x:Bind ViewModel.CalmMotion, Mode=OneWay}" Sign="{x:Bind ViewModel.Sign}" />
-                    </Viewbox>
+                    <!--  The sign, and the day's fun fact right under it.  -->
+                    <StackPanel
+                        x:Name="SignStack"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top">
+                        <!--  Raised a little so the drift never lifts the ropes off the top of the screen.  -->
+                        <Viewbox
+                            Width="1000"
+                            MaxHeight="560"
+                            Stretch="Uniform">
+                            <Viewbox.RenderTransform>
+                                <TranslateTransform Y="-24" />
+                            </Viewbox.RenderTransform>
+                            <controls:CountdownSign CalmMotion="{x:Bind ViewModel.CalmMotion, Mode=OneWay}" Sign="{x:Bind ViewModel.Sign}" />
+                        </Viewbox>
+                        <Border
+                            x:Name="FactBorder"
+                            MaxWidth="1400"
+                            Padding="24,8"
+                            HorizontalAlignment="Center"
+                            Background="{StaticResource SceneGlassStrongBrush}"
+                            CornerRadius="24"
+                            Visibility="{x:Bind ViewModel.ShowsFact, Mode=OneWay}">
+                            <TextBlock
+                                x:Name="FactText"
+                                AutomationProperties.AutomationId="DisplayFact"
+                                FontSize="36"
+                                Style="{StaticResource SceneCaptionTextStyle}"
+                                Text="{x:Bind ViewModel.DailyFact, Mode=OneWay}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
+                        </Border>
+                    </StackPanel>
 
                     <Grid Padding="72,48">
 
@@ -82,8 +103,8 @@
                                 Text="{x:Bind ViewModel.Clock, Mode=OneWay}" />
                         </Border>
 
-                        <!--  Everyone's day, bottom  -->
-                        <StackPanel VerticalAlignment="Bottom" Spacing="16">
+                        <!--  Everyone's wishes, bottom. Off unless the family turns it on.  -->
+                        <StackPanel VerticalAlignment="Bottom" Visibility="{x:Bind ViewModel.ShowsWishes, Mode=OneWay}">
                             <ItemsRepeater HorizontalAlignment="Center" ItemsSource="{x:Bind ViewModel.Kids}">
                                 <ItemsRepeater.Layout>
                                     <StackLayout
@@ -121,19 +142,6 @@
                                     </DataTemplate>
                                 </ItemsRepeater.ItemTemplate>
                             </ItemsRepeater>
-                            <Border
-                                x:Name="FactBorder"
-                                Padding="24,8"
-                                HorizontalAlignment="Center"
-                                Background="{StaticResource SceneGlassStrongBrush}"
-                                CornerRadius="24">
-                                <TextBlock
-                                    x:Name="FactText"
-                                    AutomationProperties.AutomationId="DisplayFact"
-                                    FontSize="36"
-                                    Style="{StaticResource SceneCaptionTextStyle}"
-                                    Text="{x:Bind ViewModel.DailyFact, Mode=OneWay}" />
-                            </Border>
                         </StackPanel>
                     </Grid>
                 </Grid>
@@ -193,11 +201,9 @@
                     <VisualState.Setters>
                         <Setter Target="DesignCanvas.Width" Value="1080" />
                         <Setter Target="DesignCanvas.Height" Value="1920" />
-                        <Setter Target="SignBox.Margin" Value="0,200,0,0" />
+                        <Setter Target="SignStack.Margin" Value="0,200,0,0" />
                         <Setter Target="KidsLayout.Orientation" Value="Vertical" />
                         <Setter Target="KidsLayout.Spacing" Value="16" />
-                        <Setter Target="FactText.TextWrapping" Value="Wrap" />
-                        <Setter Target="FactText.TextAlignment" Value="Center" />
                         <Setter Target="FactBorder.MaxWidth" Value="936" />
                         <Setter Target="HintBar.VerticalAlignment" Value="Center" />
                     </VisualState.Setters>

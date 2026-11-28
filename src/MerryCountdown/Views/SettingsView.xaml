@@ -116,6 +116,18 @@
                             AutomationProperties.Name="{markup:Localize Key=DisplayRotate}"
                             IsOn="{x:Bind ViewModel.DisplayRotatesScenes, Mode=TwoWay}" />
                     </toolkit:SettingsCard>
+                    <toolkit:SettingsCard Header="{markup:Localize Key=DisplayShowFact}">
+                        <ToggleSwitch
+                            AutomationProperties.AutomationId="ShowFactToggle"
+                            AutomationProperties.Name="{markup:Localize Key=DisplayShowFact}"
+                            IsOn="{x:Bind ViewModel.DisplayShowsFact, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard Header="{markup:Localize Key=DisplayShowWishes}">
+                        <ToggleSwitch
+                            AutomationProperties.AutomationId="ShowWishesToggle"
+                            AutomationProperties.Name="{markup:Localize Key=DisplayShowWishes}"
+                            IsOn="{x:Bind ViewModel.DisplayShowsWishes, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
                     <toolkit:SettingsCard Description="{markup:Localize Key=DisplayAutostartDescription}" Header="{markup:Localize Key=DisplayAutostart}">
                         <ToggleSwitch
                             AutomationProperties.AutomationId="AutostartToggle"
