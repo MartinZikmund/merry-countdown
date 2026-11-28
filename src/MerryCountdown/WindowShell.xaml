@@ -11,9 +11,11 @@
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
     mc:Ignorable="not_win">
 
-    <Grid toolkit:VisibleBoundsPadding.PaddingMask="All">
+    <!--  Only the app content sits in the safe area: the Family Display below reaches the screen edges.  -->
+    <Grid>
         <Grid
             x:Name="AppContent"
+            toolkit:VisibleBoundsPadding.PaddingMask="All"
             Loaded="AppContent_Loaded"
             SizeChanged="AppContent_SizeChanged">
             <Grid.RowDefinitions>
@@ -246,7 +248,7 @@
                 Visibility="Collapsed" />
         </Grid>
 
-        <!--  The Family Display covers the whole window, navigation included.  -->
+        <!--  The Family Display covers the whole window, navigation included. It keeps its text in the safe area itself.  -->
         <ContentControl
             x:Name="DisplayHost"
             HorizontalContentAlignment="Stretch"

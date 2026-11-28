@@ -736,6 +736,9 @@
   <data name="CompactOverlayExit" xml:space="preserve">
     <value>Zpět do velkého okna</value>
   </data>
+  <data name="DisplayHintTouch" xml:space="preserve">
+    <value>Zavřete křížkem. Jiný obrázek vyberete tlačítkem vedle.</value>
+  </data>
   <data name="DisplayExit" xml:space="preserve">
     <value>Opustit rodinnou obrazovku</value>
   </data>

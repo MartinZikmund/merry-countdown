@@ -4,10 +4,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:MerryCountdown.Controls"
     xmlns:markup="using:MerryCountdown.Markup"
+    xmlns:toolkit="using:Uno.UI.Behaviors"
     xmlns:vm="using:MerryCountdown.Core.ViewModels"
     IsTabStop="True"
     KeyDown="OnKeyDown"
-    PointerMoved="OnPointerMoved">
+    PointerMoved="OnPointerMoved"
+    SizeChanged="OnSizeChanged">
 
     <Grid Background="{StaticResource SceneGlassStrongBrush}">
         <controls:SceneCanvas
@@ -22,141 +24,185 @@
 
         <controls:Garland VerticalAlignment="Top" Visibility="{x:Bind controls:Stickers.WhenBaubles(ViewModel.Sign.Design), Mode=OneWay}" />
 
-        <!--  Designed once at 1920x1080 for reading from the sofa, then scaled to whatever screen this is.  -->
-        <Viewbox
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            IsHitTestVisible="False"
-            Stretch="Uniform">
-            <Grid Width="1920" Height="1080">
-                <Grid.RenderTransform>
-                    <TranslateTransform X="{x:Bind ViewModel.DriftX, Mode=OneWay}" Y="{x:Bind ViewModel.DriftY, Mode=OneWay}" />
-                </Grid.RenderTransform>
+        <!--  The scene reaches the screen edges; the text and buttons stay clear of the notch and home indicator.  -->
+        <Grid toolkit:VisibleBoundsPadding.PaddingMask="All">
 
-                <!--  Raised a little so the drift never lifts the ropes off the top of the screen.  -->
-                <Viewbox
-                    Width="1000"
-                    MaxHeight="560"
-                    VerticalAlignment="Top"
-                    Stretch="Uniform">
-                    <Viewbox.RenderTransform>
-                        <TranslateTransform Y="-24" />
-                    </Viewbox.RenderTransform>
-                    <controls:CountdownSign CalmMotion="{x:Bind ViewModel.CalmMotion, Mode=OneWay}" Sign="{x:Bind ViewModel.Sign}" />
-                </Viewbox>
+            <!--  Designed at 1920x1080 for reading from the sofa (1080x1920 upright), then scaled to the screen.  -->
+            <Viewbox
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsHitTestVisible="False"
+                Stretch="Uniform">
+                <Grid
+                    x:Name="DesignCanvas"
+                    Width="1920"
+                    Height="1080">
+                    <Grid.RenderTransform>
+                        <TranslateTransform X="{x:Bind ViewModel.DriftX, Mode=OneWay}" Y="{x:Bind ViewModel.DriftY, Mode=OneWay}" />
+                    </Grid.RenderTransform>
 
-                <Grid Padding="72,48">
-
-                    <!--  Time and date, top corners  -->
-                    <Border
-                        Padding="24,8"
-                        HorizontalAlignment="Left"
+                    <!--  Raised a little so the drift never lifts the ropes off the top of the screen.  -->
+                    <Viewbox
+                        x:Name="SignBox"
+                        Width="1000"
+                        MaxHeight="560"
                         VerticalAlignment="Top"
-                        Background="{StaticResource SceneGlassStrongBrush}"
-                        CornerRadius="24">
-                        <TextBlock
-                            AutomationProperties.AutomationId="DisplayDate"
-                            FontSize="40"
-                            Style="{StaticResource SceneCaptionTextStyle}"
-                            Text="{x:Bind ViewModel.Today, Mode=OneWay}" />
-                    </Border>
-                    <Border
-                        Padding="24,8"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Top"
-                        Background="{StaticResource SceneGlassStrongBrush}"
-                        CornerRadius="24">
-                        <TextBlock
-                            AutomationProperties.AutomationId="DisplayClock"
-                            FontSize="64"
-                            Style="{StaticResource SceneTitleTextStyle}"
-                            Text="{x:Bind ViewModel.Clock, Mode=OneWay}" />
-                    </Border>
+                        Stretch="Uniform">
+                        <Viewbox.RenderTransform>
+                            <TranslateTransform Y="-24" />
+                        </Viewbox.RenderTransform>
+                        <controls:CountdownSign CalmMotion="{x:Bind ViewModel.CalmMotion, Mode=OneWay}" Sign="{x:Bind ViewModel.Sign}" />
+                    </Viewbox>
 
-                    <!--  Everyone's day, bottom  -->
-                    <StackPanel VerticalAlignment="Bottom" Spacing="16">
-                        <ItemsRepeater HorizontalAlignment="Center" ItemsSource="{x:Bind ViewModel.Kids}">
-                            <ItemsRepeater.Layout>
-                                <StackLayout Orientation="Horizontal" Spacing="24" />
-                            </ItemsRepeater.Layout>
-                            <ItemsRepeater.ItemTemplate>
-                                <DataTemplate x:DataType="vm:DisplayKidViewModel">
-                                    <Border
-                                        Padding="24,12"
-                                        Background="{StaticResource SceneGlassStrongBrush}"
-                                        BorderBrush="{StaticResource SceneGlassBorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="24">
-                                        <StackPanel Orientation="Horizontal" Spacing="16">
-                                            <Image
-                                                Width="72"
-                                                Height="72"
-                                                Source="{x:Bind controls:Stickers.Image(Sticker)}" />
-                                            <StackPanel VerticalAlignment="Center">
-                                                <TextBlock
-                                                    HorizontalAlignment="Left"
-                                                    FontSize="40"
-                                                    Style="{StaticResource SceneTitleTextStyle}"
-                                                    Text="{x:Bind Name, Mode=OneWay}" />
-                                                <TextBlock
-                                                    HorizontalAlignment="Left"
-                                                    FontSize="28"
-                                                    Style="{StaticResource SceneCaptionTextStyle}"
-                                                    Text="{x:Bind Status, Mode=OneWay}" />
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsRepeater.ItemTemplate>
-                        </ItemsRepeater>
+                    <Grid Padding="72,48">
+
+                        <!--  Time and date, top corners  -->
                         <Border
                             Padding="24,8"
-                            HorizontalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
                             Background="{StaticResource SceneGlassStrongBrush}"
                             CornerRadius="24">
                             <TextBlock
-                                AutomationProperties.AutomationId="DisplayFact"
-                                FontSize="36"
+                                AutomationProperties.AutomationId="DisplayDate"
+                                FontSize="40"
                                 Style="{StaticResource SceneCaptionTextStyle}"
-                                Text="{x:Bind ViewModel.DailyFact, Mode=OneWay}" />
+                                Text="{x:Bind ViewModel.Today, Mode=OneWay}" />
                         </Border>
-                    </StackPanel>
-                </Grid>
-            </Grid>
-        </Viewbox>
+                        <Border
+                            Padding="24,8"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Background="{StaticResource SceneGlassStrongBrush}"
+                            CornerRadius="24">
+                            <TextBlock
+                                AutomationProperties.AutomationId="DisplayClock"
+                                FontSize="64"
+                                Style="{StaticResource SceneTitleTextStyle}"
+                                Text="{x:Bind ViewModel.Clock, Mode=OneWay}" />
+                        </Border>
 
-        <!--  Appears on any touch, wiggle or key press, then gets out of the way.  -->
-        <StackPanel
-            Margin="16"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Top"
-            Orientation="Horizontal"
-            Spacing="8"
-            Visibility="{x:Bind ViewModel.IsHintVisible, Mode=OneWay}">
-            <Border
-                Padding="16,8"
-                Background="{StaticResource SceneGlassStrongBrush}"
-                CornerRadius="24">
-                <TextBlock
+                        <!--  Everyone's day, bottom  -->
+                        <StackPanel VerticalAlignment="Bottom" Spacing="16">
+                            <ItemsRepeater HorizontalAlignment="Center" ItemsSource="{x:Bind ViewModel.Kids}">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout
+                                        x:Name="KidsLayout"
+                                        Orientation="Horizontal"
+                                        Spacing="24" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DisplayKidViewModel">
+                                        <Border
+                                            Padding="24,12"
+                                            Background="{StaticResource SceneGlassStrongBrush}"
+                                            BorderBrush="{StaticResource SceneGlassBorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="24">
+                                            <StackPanel Orientation="Horizontal" Spacing="16">
+                                                <Image
+                                                    Width="72"
+                                                    Height="72"
+                                                    Source="{x:Bind controls:Stickers.Image(Sticker)}" />
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock
+                                                        HorizontalAlignment="Left"
+                                                        FontSize="40"
+                                                        Style="{StaticResource SceneTitleTextStyle}"
+                                                        Text="{x:Bind Name, Mode=OneWay}" />
+                                                    <TextBlock
+                                                        HorizontalAlignment="Left"
+                                                        FontSize="28"
+                                                        Style="{StaticResource SceneCaptionTextStyle}"
+                                                        Text="{x:Bind Status, Mode=OneWay}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                            <Border
+                                x:Name="FactBorder"
+                                Padding="24,8"
+                                HorizontalAlignment="Center"
+                                Background="{StaticResource SceneGlassStrongBrush}"
+                                CornerRadius="24">
+                                <TextBlock
+                                    x:Name="FactText"
+                                    AutomationProperties.AutomationId="DisplayFact"
+                                    FontSize="36"
+                                    Style="{StaticResource SceneCaptionTextStyle}"
+                                    Text="{x:Bind ViewModel.DailyFact, Mode=OneWay}" />
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Viewbox>
+
+            <!--  Appears on any touch, wiggle or key press, then gets out of the way. Wraps rather than run off a phone.  -->
+            <Grid
+                x:Name="HintBar"
+                MaxWidth="640"
+                Margin="16"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                ColumnSpacing="8"
+                Visibility="{x:Bind ViewModel.IsHintVisible, Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border
+                    Padding="16,8"
                     VerticalAlignment="Center"
-                    Foreground="{StaticResource SceneTextBrush}"
-                    Text="{markup:Localize Key=DisplayHint}"
-                    TextWrapping="Wrap" />
-            </Border>
-            <Button
-                AutomationProperties.AutomationId="NextSceneButton"
-                AutomationProperties.Name="{markup:Localize Key=ChooseScene}"
-                Command="{x:Bind ViewModel.NextSceneCommand}"
-                Style="{StaticResource SceneRoundButtonStyle}">
-                <FontIcon FontSize="24" Glyph="&#xE790;" />
-            </Button>
-            <Button
-                AutomationProperties.AutomationId="ExitDisplayButton"
-                AutomationProperties.Name="{markup:Localize Key=DisplayExit}"
-                Command="{x:Bind ViewModel.ExitCommand}"
-                Style="{StaticResource SceneRoundButtonStyle}">
-                <FontIcon FontSize="24" Glyph="&#xE711;" />
-            </Button>
-        </StackPanel>
+                    Background="{StaticResource SceneGlassStrongBrush}"
+                    CornerRadius="24">
+                    <TextBlock
+                        x:Name="HintText"
+                        VerticalAlignment="Center"
+                        Foreground="{StaticResource SceneTextBrush}"
+                        Text="{markup:Localize Key=DisplayHint}"
+                        TextWrapping="Wrap" />
+                </Border>
+                <Button
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    AutomationProperties.AutomationId="NextSceneButton"
+                    AutomationProperties.Name="{markup:Localize Key=ChooseScene}"
+                    Command="{x:Bind ViewModel.NextSceneCommand}"
+                    Style="{StaticResource SceneRoundButtonStyle}">
+                    <FontIcon FontSize="24" Glyph="&#xE790;" />
+                </Button>
+                <Button
+                    Grid.Column="2"
+                    VerticalAlignment="Center"
+                    AutomationProperties.AutomationId="ExitDisplayButton"
+                    AutomationProperties.Name="{markup:Localize Key=DisplayExit}"
+                    Command="{x:Bind ViewModel.ExitCommand}"
+                    Style="{StaticResource SceneRoundButtonStyle}">
+                    <FontIcon FontSize="24" Glyph="&#xE711;" />
+                </Button>
+            </Grid>
+        </Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="Landscape" />
+                <!--  A phone held upright: the same pieces, stacked for a tall screen.  -->
+                <VisualState x:Name="Portrait">
+                    <VisualState.Setters>
+                        <Setter Target="DesignCanvas.Width" Value="1080" />
+                        <Setter Target="DesignCanvas.Height" Value="1920" />
+                        <Setter Target="SignBox.Margin" Value="0,200,0,0" />
+                        <Setter Target="KidsLayout.Orientation" Value="Vertical" />
+                        <Setter Target="KidsLayout.Spacing" Value="16" />
+                        <Setter Target="FactText.TextWrapping" Value="Wrap" />
+                        <Setter Target="FactText.TextAlignment" Value="Center" />
+                        <Setter Target="FactBorder.MaxWidth" Value="936" />
+                        <Setter Target="HintBar.VerticalAlignment" Value="Center" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
     </Grid>
 </UserControl>

@@ -736,6 +736,9 @@
   <data name="CompactOverlayExit" xml:space="preserve">
     <value>Back to the big window</value>
   </data>
+  <data name="DisplayHintTouch" xml:space="preserve">
+    <value>Tap the cross to leave, or the picture button for another scene.</value>
+  </data>
   <data name="DisplayExit" xml:space="preserve">
     <value>Leave Family Display</value>
   </data>

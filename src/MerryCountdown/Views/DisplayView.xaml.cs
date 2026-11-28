@@ -11,6 +11,10 @@ public sealed partial class DisplayView : UserControl
     {
         ViewModel = viewModel;
         InitializeComponent();
+#if __ANDROID__ || __IOS__
+        // A phone has no Esc or arrow keys.
+        HintText.Text = Services.Localization.Localizer.Instance.GetString("DisplayHintTouch");
+#endif
 
         Loaded += (_, _) =>
         {
@@ -27,6 +31,9 @@ public sealed partial class DisplayView : UserControl
     }
 
     public DisplayViewModel ViewModel { get; }
+
+    private void OnSizeChanged(object sender, SizeChangedEventArgs e) =>
+        VisualStateManager.GoToState(this, e.NewSize.Height > e.NewSize.Width ? "Portrait" : "Landscape", false);
 
     private void Scene_Tapped(object sender, TappedRoutedEventArgs e) => ViewModel.SceneTapped();
 
