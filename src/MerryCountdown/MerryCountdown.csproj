@@ -15,6 +15,10 @@
         <ApplicationPublisher>Martin Zikmund</ApplicationPublisher>
         <Description>A joyful Christmas countdown, advent calendar and wish list for kids and families.</Description>
         <UnoFeatures>$(UnoFeatures);SkiaRenderer</UnoFeatures>
+        <!-- Uno.Sdk turns Skia off on WinAppSDK unless asked; SceneCanvas draws through SkiaSharp.Views.WinUI there. -->
+        <UnoEnableSkiaOnWinAppSdk>true</UnoEnableSkiaOnWinAppSdk>
+        <!-- iOS renders through WebGPU, with Skia as the fallback. See docs/ios-renderer.md. -->
+        <UnoFeatures Condition="'$(IsIOS)' == 'true'">$(UnoFeatures);WebGpu</UnoFeatures>
         <!-- Only the desktop head still plays its sounds through MediaPlayer. See docs/sound-effects.md. -->
         <UnoFeatures Condition="'$(IsDesktop)' == 'true'">$(UnoFeatures);MediaPlayerElement</UnoFeatures>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
