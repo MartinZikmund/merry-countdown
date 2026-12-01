@@ -125,7 +125,10 @@
 
             <StackPanel Spacing="8">
                 <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{markup:Localize Key=ChooseSceneHeader}" />
-                <ItemsRepeater Width="304" ItemsSource="{x:Bind ViewModel.Scenes}">
+                <ItemsRepeater
+                    Width="304"
+                    HorizontalAlignment="Left"
+                    ItemsSource="{x:Bind ViewModel.Scenes}">
                     <ItemsRepeater.Layout>
                         <UniformGridLayout
                             MaximumRowsOrColumns="2"
