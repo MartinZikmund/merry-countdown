@@ -365,6 +365,19 @@ public abstract class Scene : IDisposable
 
     public static IReadOnlyList<string> AllIds { get; } = ["village", "globe", "aurora", "fireplace", "train"];
 
+    /// <summary>One still frame, a few seconds in so the snow has started, as a PNG for a picker tile.</summary>
+    public static byte[] RenderPreviewPng(string id, int width, int height)
+    {
+        const float PreviewTime = 6;
+        using var scene = Create(id);
+        using var surface = SKSurface.Create(new SKImageInfo(width, height, SKImageInfo.PlatformColorType, SKAlphaType.Premul));
+        scene.Render(surface.Canvas, width, height, PreviewTime);
+        surface.Canvas.Flush();
+        using var image = surface.Snapshot();
+        using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+        return data.ToArray();
+    }
+
     public static Scene Create(string? id) => id switch
     {
         "globe" => new SnowGlobeScene(),
