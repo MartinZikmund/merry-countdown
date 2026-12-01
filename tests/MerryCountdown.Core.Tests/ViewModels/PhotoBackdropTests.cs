@@ -181,6 +181,40 @@ public class PhotoBackdropTests
 
         backdrop.IsActive.Should().BeTrue();
     }
+
+    [TestMethod]
+    public void LoadCover_WhileShowingAPhoto_IsThatPhoto()
+    {
+        var (backdrop, _, _, _, _) = Create(true, "a", "b");
+        backdrop.Next();
+
+        backdrop.LoadCover().Should().BeSameAs(backdrop.Photo);
+    }
+
+    [TestMethod]
+    public void LoadCover_InTheFreeVersion_IsTheFirstChosenPhoto()
+    {
+        var (backdrop, _, _, _, library) = Create(false, "a");
+
+        backdrop.LoadCover().Should().BeSameAs(library.Bytes("a"));
+    }
+
+    [TestMethod]
+    public void LoadCover_SkipsPhotosThatAreGone()
+    {
+        var (backdrop, _, _, _, library) = Create(false, "a", "b");
+        library.Lose("a");
+
+        backdrop.LoadCover().Should().BeSameAs(library.Bytes("b"));
+    }
+
+    [TestMethod]
+    public void LoadCover_WithNoPhotos_IsNull()
+    {
+        var (backdrop, _, _, _, _) = Create();
+
+        backdrop.LoadCover().Should().BeNull();
+    }
 }
 
 [TestClass]
@@ -520,5 +554,14 @@ public class PhotoFeatureViewModelTests
         }
 
         vm.SceneId.Should().Be(scene);
+    }
+
+    [TestMethod]
+    public void SceneMenu_MyPhotos_CarriesTheCover_OtherScenesDoNot()
+    {
+        var vm = CreateCountdown(false, "a").Vm;
+
+        PhotosOption(vm).Photo.Should().NotBeNull();
+        vm.Scenes.Where(s => s.Id != CountdownViewModel.PhotosOptionId).Should().OnlyContain(s => s.Photo == null);
     }
 }
