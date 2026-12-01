@@ -125,34 +125,53 @@
 
             <StackPanel Spacing="8">
                 <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{markup:Localize Key=ChooseSceneHeader}" />
-                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Scenes}">
+                <ItemsRepeater Width="304" ItemsSource="{x:Bind ViewModel.Scenes}">
                     <ItemsRepeater.Layout>
-                        <StackLayout Orientation="Vertical" Spacing="4" />
+                        <UniformGridLayout
+                            MaximumRowsOrColumns="2"
+                            MinColumnSpacing="8"
+                            MinItemHeight="132"
+                            MinItemWidth="148"
+                            MinRowSpacing="8"
+                            Orientation="Horizontal" />
                     </ItemsRepeater.Layout>
                     <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="vm:SceneOptionViewModel">
                             <Button
-                                MinWidth="240"
-                                MinHeight="48"
-                                HorizontalContentAlignment="Stretch"
+                                Width="148"
+                                Height="132"
+                                Padding="4"
                                 AutomationProperties.AutomationId="{x:Bind Id}"
+                                AutomationProperties.Name="{x:Bind Name}"
                                 BorderBrush="{x:Bind controls:Stickers.SelectionBrush(IsSelected)}"
                                 BorderThickness="2"
                                 Click="SceneOption_Click"
                                 Tag="{x:Bind}">
-                                <Grid ColumnSpacing="12">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock VerticalAlignment="Center" Text="{x:Bind Name}" />
-                                    <Image
-                                        Grid.Column="1"
-                                        Width="20"
-                                        Height="20"
-                                        Source="ms-appx:///Assets/Stickers/lock.png"
-                                        Visibility="{x:Bind IsLocked}" />
-                                </Grid>
+                                <StackPanel Spacing="4">
+                                    <Grid
+                                        Width="136"
+                                        Height="76"
+                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                        CornerRadius="4">
+                                        <controls:ScenePreview Photo="{x:Bind Photo}" SceneId="{x:Bind Id}" />
+                                        <Image
+                                            Width="22"
+                                            Height="22"
+                                            Margin="4"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            Source="ms-appx:///Assets/Stickers/lock.png"
+                                            Visibility="{x:Bind IsLocked}" />
+                                    </Grid>
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        MaxLines="2"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind Name}"
+                                        TextAlignment="Center"
+                                        TextTrimming="CharacterEllipsis"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
                             </Button>
                         </DataTemplate>
                     </ItemsRepeater.ItemTemplate>

@@ -263,7 +263,7 @@ public partial class CountdownViewModel : ViewModelBase
             Scenes.Add(new SceneOptionViewModel(scene.Id, _localizer[$"Scene_{scene.Id}"], scene.RequiresFullVersion && !_fullVersion.IsFull, !isPhotoScene && scene.Id == SceneId));
         }
 
-        Scenes.Add(new SceneOptionViewModel(PhotosOptionId, _localizer["Scene_photos"], !_fullVersion.IsFull, isPhotoScene));
+        Scenes.Add(new SceneOptionViewModel(PhotosOptionId, _localizer["Scene_photos"], !_fullVersion.IsFull, isPhotoScene, Backdrop.LoadCover()));
 
         Events.Clear();
         if (_fullVersion.IsFull)
@@ -308,6 +308,6 @@ public sealed partial class StyleOptionViewModel(CountdownStyle style, string na
     public partial bool IsSelected { get; set; }
 }
 
-public sealed partial record SceneOptionViewModel(string Id, string Name, bool IsLocked, bool IsSelected);
+public sealed partial record SceneOptionViewModel(string Id, string Name, bool IsLocked, bool IsSelected, byte[]? Photo = null);
 
 public sealed partial record UpcomingEventViewModel(string Name, string Sticker, string When);
