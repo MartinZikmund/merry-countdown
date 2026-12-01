@@ -96,11 +96,38 @@ public class SettingsViewModelTests
         family.Settings.DisplayShowsWishes.Should().BeTrue();
     }
 
+    [TestMethod]
+    public async Task OpenGitHubCommand_WhenGatePasses_LaunchesTheRepository()
+    {
+        FakeLauncher launcher = new();
+        var viewModel = CreateViewModel(worktreeName: null, launcher: launcher);
+
+        await viewModel.OpenGitHubCommand.ExecuteAsync(null);
+
+        launcher.Launched.Should().ContainSingle()
+            .Which.Should().Be(new Uri("https://github.com/MartinZikmund/merry-countdown"));
+    }
+
+    [TestMethod]
+    public async Task OpenGitHubCommand_WhenGateFails_DoesNotLaunch()
+    {
+        FakeLauncher launcher = new();
+        FakeGate gate = new(passes: false);
+        var viewModel = CreateViewModel(worktreeName: null, gate: gate, launcher: launcher);
+
+        await viewModel.OpenGitHubCommand.ExecuteAsync(null);
+
+        gate.Asked.Should().Be(1);
+        launcher.Launched.Should().BeEmpty();
+    }
+
     private static SettingsViewModel CreateViewModel(
         string? worktreeName,
         IDictionary<string, string>? strings = null,
         FakeScreenWake? screenWake = null,
-        FamilyService? family = null) =>
+        FamilyService? family = null,
+        FakeGate? gate = null,
+        FakeLauncher? launcher = null) =>
         new(
             new FakeStringLocalizer(strings),
             new FakeAppPreferences(),
@@ -108,9 +135,9 @@ public class SettingsViewModelTests
             new FakePreferences(),
             new FakeApplication { WorktreeName = worktreeName },
             family ?? new FamilyService(new FakeFamilyStore(), "en-US"),
-            new FakeGate(),
+            gate ?? new FakeGate(),
             new FakeNavigation(),
             new FakeDisplayMode(),
-            new FakeLauncher(),
+            launcher ?? new FakeLauncher(),
             screenWake ?? new FakeScreenWake());
 }
