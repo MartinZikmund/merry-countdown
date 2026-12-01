@@ -23,6 +23,19 @@ public partial class ResourceStringsTests
             .ToDictionary(e => (string)e.Attribute("name")!, e => (string)e.Element("value")!);
     }
 
+    [DataRow("en")]
+    [DataRow("cs")]
+    [TestMethod]
+    public void EveryGiftBringer_HasANameASalutationAndASentMessage(string language)
+    {
+        var keys = Load(language).Keys.ToHashSet();
+
+        foreach (var bringer in Enum.GetValues<Family.GiftBringer>())
+        {
+            keys.Should().Contain([$"GiftBringer_{bringer}", $"LetterDear_{bringer}", $"LetterSent_{bringer}"]);
+        }
+    }
+
     [TestMethod]
     public void Czech_HasExactlyTheEnglishKeys() =>
         Load("cs").Keys.Should().BeEquivalentTo(Load("en").Keys);
