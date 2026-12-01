@@ -5,11 +5,14 @@ using MerryCountdown.Core.Season;
 
 namespace MerryCountdown.Core.Family;
 
-/// <summary>Who brings the presents. Text only: the bringer never appears on screen, so one app fits both.</summary>
+/// <summary>Who brings the presents. Text only: the bringer never appears on screen, so one app fits them all. Stored by name.</summary>
 public enum GiftBringer
 {
     Santa,
     Jezisek,
+    FatherChristmas,
+    Christkind,
+    PereNoel,
 }
 
 public enum SnowLevel
