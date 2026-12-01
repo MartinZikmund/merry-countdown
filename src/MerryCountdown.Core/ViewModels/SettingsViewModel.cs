@@ -10,6 +10,8 @@ namespace MerryCountdown.Core.ViewModels;
 
 public partial class SettingsViewModel : ViewModelBase
 {
+    public static Uri GitHubRepositoryUri { get; } = new("https://github.com/MartinZikmund/merry-countdown");
+
     private readonly IStringLocalizer _localizer;
     private readonly IAppPreferences _appPreferences;
     private readonly IThemeManager _themeManager;
@@ -177,6 +179,15 @@ public partial class SettingsViewModel : ViewModelBase
         if (await _gate.PassAsync())
         {
             _navigation.Navigate<ParentZoneViewModel>();
+        }
+    }
+
+    [RelayCommand]
+    private async Task OpenGitHubAsync()
+    {
+        if (await _gate.PassAsync())
+        {
+            await _launcher.LaunchUriAsync(GitHubRepositoryUri);
         }
     }
 
