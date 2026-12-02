@@ -599,7 +599,7 @@
     <value>Feedback and source code</value>
   </data>
   <data name="GitHubDescription" xml:space="preserve">
-    <value>Found a bug or have an idea? Tell us on GitHub - or help make the app better yourself.</value>
+    <value>Found a bug, have an idea, or want to contribute? Tell us on GitHub!</value>
   </data>
   <data name="ParentGateTitle" xml:space="preserve">
     <value>Grown-ups only</value>
