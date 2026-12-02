@@ -36,6 +36,10 @@ public partial class PhotoBackdrop : ObservableObject
     /// <summary>The Photos scene is chosen: photos with nothing painted in front.</summary>
     public bool IsPhotoScene => _family.Settings.SceneId == SceneCatalog.PhotosId;
 
+    /// <summary>A photo to stand for the album in the scene picker, shown even before the full version is bought.</summary>
+    public byte[]? LoadCover() =>
+        Photo ?? _family.Settings.PhotoIds.Select(_library.Load).FirstOrDefault(photo => photo is not null);
+
     public void Next()
     {
         _secondsOnPhoto = 0;

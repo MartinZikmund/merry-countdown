@@ -7,6 +7,9 @@ public sealed partial class LookPicker : UserControl
 {
     private const double CompactSize = 560;
 
+    // The sign column (460), the gap and the scene column (304), plus the flyout's padding and margin.
+    private const double SideBySideWidth = 900;
+
     public LookPicker(CountdownViewModel viewModel)
     {
         ViewModel = viewModel;
@@ -26,8 +29,9 @@ public sealed partial class LookPicker : UserControl
         var isCompact = window.Width < CompactSize || window.Height < CompactSize;
 
         Modes.Orientation = isCompact ? Orientation.Vertical : Orientation.Horizontal;
-        LookBody.Orientation = isCompact ? Orientation.Vertical : Orientation.Horizontal;
-        LookOptions.Width = isCompact ? 304 : 460;
+        var isSideBySide = !isCompact && window.Width >= SideBySideWidth;
+        LookBody.Orientation = isSideBySide ? Orientation.Horizontal : Orientation.Vertical;
+        LookOptions.Width = isSideBySide ? 460 : 304;
     }
 
     private void FamilyDisplay_Click(object sender, RoutedEventArgs e)

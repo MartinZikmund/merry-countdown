@@ -212,7 +212,9 @@
                         <Flyout x:Name="CustomizeFlyout" Placement="BottomEdgeAlignedRight">
                             <Flyout.FlyoutPresenterStyle>
                                 <Style TargetType="FlyoutPresenter">
-                                    <Setter Property="MaxWidth" Value="800" />
+                                    <Setter Property="MaxWidth" Value="860" />
+                                    <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
+                                    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
                                 </Style>
                             </Flyout.FlyoutPresenterStyle>
                         </Flyout>
