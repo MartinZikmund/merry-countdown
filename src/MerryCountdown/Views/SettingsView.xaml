@@ -161,6 +161,20 @@
                 </toolkit:SettingsCard.HeaderIcon>
             </toolkit:SettingsCard>
 
+            <toolkit:SettingsCard
+                AutomationProperties.AutomationId="GitHubCard"
+                Command="{x:Bind ViewModel.OpenGitHubCommand}"
+                Description="{markup:Localize Key=GitHubDescription}"
+                Header="{markup:Localize Key=GitHubHeader}"
+                IsClickEnabled="True">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE943;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <toolkit:SettingsCard.ActionIcon>
+                    <FontIcon Glyph="&#xE8A7;" />
+                </toolkit:SettingsCard.ActionIcon>
+            </toolkit:SettingsCard>
+
             <toolkit:SettingsCard Description="{markup:Localize Key=SoundCreditsDescription}" Header="{markup:Localize Key=SoundCreditsHeader}">
                 <toolkit:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE8D6;" />

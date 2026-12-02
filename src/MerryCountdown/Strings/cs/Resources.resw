@@ -595,6 +595,12 @@
   <data name="PrivacyDescription" xml:space="preserve">
     <value>V&#353;e z&#367;st&#225;v&#225; v&#160;tomto za&#345;&#237;zen&#237;. &#381;&#225;dn&#233; &#250;&#269;ty, reklamy ani sledov&#225;n&#237;. Nic se nikam nepos&#237;l&#225;, dokud to n&#283;kdo z&#160;dosp&#283;l&#253;ch nepo&#353;le d&#225;l.</value>
   </data>
+  <data name="GitHubHeader" xml:space="preserve">
+    <value>Zpětná vazba a zdrojový kód</value>
+  </data>
+  <data name="GitHubDescription" xml:space="preserve">
+    <value>Našli jste chybu, máte nápad nebo chcete přispět? Napište nám na GitHub!</value>
+  </data>
   <data name="ParentGateTitle" xml:space="preserve">
     <value>Jen pro dospělé</value>
   </data>

@@ -595,6 +595,12 @@
   <data name="PrivacyDescription" xml:space="preserve">
     <value>Everything stays on this device. No accounts, no ads, no tracking. Nothing is sent anywhere unless a grown-up shares it.</value>
   </data>
+  <data name="GitHubHeader" xml:space="preserve">
+    <value>Feedback and source code</value>
+  </data>
+  <data name="GitHubDescription" xml:space="preserve">
+    <value>Found a bug, have an idea, or want to contribute? Tell us on GitHub!</value>
+  </data>
   <data name="ParentGateTitle" xml:space="preserve">
     <value>Grown-ups only</value>
   </data>
