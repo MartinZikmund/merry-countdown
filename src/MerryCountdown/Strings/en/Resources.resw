@@ -214,6 +214,15 @@
   <data name="GiftBringer_Jezisek" xml:space="preserve">
     <value>Ježíšek</value>
   </data>
+  <data name="GiftBringer_FatherChristmas" xml:space="preserve">
+    <value>Father Christmas</value>
+  </data>
+  <data name="GiftBringer_Christkind" xml:space="preserve">
+    <value>Christkind</value>
+  </data>
+  <data name="GiftBringer_PereNoel" xml:space="preserve">
+    <value>Père Noël</value>
+  </data>
   <data name="Customize" xml:space="preserve">
     <value>Customize</value>
   </data>
@@ -304,6 +313,15 @@
   <data name="LetterDear_Jezisek" xml:space="preserve">
     <value>Dear Ježíšek,</value>
   </data>
+  <data name="LetterDear_FatherChristmas" xml:space="preserve">
+    <value>Dear Father Christmas,</value>
+  </data>
+  <data name="LetterDear_Christkind" xml:space="preserve">
+    <value>Dear Christkind,</value>
+  </data>
+  <data name="LetterDear_PereNoel" xml:space="preserve">
+    <value>Dear Père Noël,</value>
+  </data>
   <data name="WishPrompt" xml:space="preserve">
     <value>What would you like?</value>
   </data>
@@ -345,6 +363,15 @@
   </data>
   <data name="LetterSent_Jezisek" xml:space="preserve">
     <value>Whoosh! Your letter is on its way to Je&#382;&#237;&#353;ek!</value>
+  </data>
+  <data name="LetterSent_FatherChristmas" xml:space="preserve">
+    <value>Whoosh! Your letter is on its way to Father Christmas!</value>
+  </data>
+  <data name="LetterSent_Christkind" xml:space="preserve">
+    <value>Whoosh! Your letter is on its way to the Christkind!</value>
+  </data>
+  <data name="LetterSent_PereNoel" xml:space="preserve">
+    <value>Whoosh! Your letter is on its way to Père Noël!</value>
   </data>
   <data name="WriteMore" xml:space="preserve">
     <value>I forgot something!</value>

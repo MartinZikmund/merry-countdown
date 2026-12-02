@@ -214,6 +214,15 @@
   <data name="GiftBringer_Jezisek" xml:space="preserve">
     <value>Ježíšek</value>
   </data>
+  <data name="GiftBringer_FatherChristmas" xml:space="preserve">
+    <value>Otec Vánoc</value>
+  </data>
+  <data name="GiftBringer_Christkind" xml:space="preserve">
+    <value>Christkind</value>
+  </data>
+  <data name="GiftBringer_PereNoel" xml:space="preserve">
+    <value>Père Noël</value>
+  </data>
   <data name="Customize" xml:space="preserve">
     <value>Přizpůsobit</value>
   </data>
@@ -304,6 +313,15 @@
   <data name="LetterDear_Jezisek" xml:space="preserve">
     <value>Milý Ježíšku,</value>
   </data>
+  <data name="LetterDear_FatherChristmas" xml:space="preserve">
+    <value>Milý Otče Vánoc,</value>
+  </data>
+  <data name="LetterDear_Christkind" xml:space="preserve">
+    <value>Milé Christkind,</value>
+  </data>
+  <data name="LetterDear_PereNoel" xml:space="preserve">
+    <value>Milý Père Noëli,</value>
+  </data>
   <data name="WishPrompt" xml:space="preserve">
     <value>Co si p&#345;eje&#353;?</value>
   </data>
@@ -345,6 +363,15 @@
   </data>
   <data name="LetterSent_Jezisek" xml:space="preserve">
     <value>F&#237;&#237;! Dopis u&#382; let&#237; k&#160;Je&#382;&#237;&#353;kovi!</value>
+  </data>
+  <data name="LetterSent_FatherChristmas" xml:space="preserve">
+    <value>Fíí! Dopis už letí k Otci Vánoc!</value>
+  </data>
+  <data name="LetterSent_Christkind" xml:space="preserve">
+    <value>Fíí! Dopis už letí ke Christkind!</value>
+  </data>
+  <data name="LetterSent_PereNoel" xml:space="preserve">
+    <value>Fíí! Dopis už letí k Père Noëlovi!</value>
   </data>
   <data name="WriteMore" xml:space="preserve">
     <value>N&#283;co m&#283; je&#353;t&#283; napadlo!</value>

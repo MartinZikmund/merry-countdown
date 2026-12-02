@@ -6,7 +6,7 @@ What is behind the doors lives in `src/MerryCountdown.Core/Content/doors-en.json
 
 - Write both languages. The pools must have the same size in `en` and `cs` (a test checks).
 - The Czech file is its own set, not a translation. A pun that only works in English gets a Czech pun, not a literal version.
-- `{bringer}` in a text becomes Santa or Ježíšek, whichever the family picked. Never write either name straight into a text, joke or fact.
+- `{bringer}` in a text becomes the gift-bringer the family picked (Santa, Ježíšek, Father Christmas and so on), always in the nominative. Never write a name straight into a text, joke or fact.
 - The sticker must show what the text is about, and the file must exist in `Assets/Stickers` (a test checks).
 - Door text stays under 125 characters, a punchline under 45, a Family Display fact under 80 (a test checks).
 - Nothing to buy, nothing outdoors, nothing that needs a sibling or a grandparent.

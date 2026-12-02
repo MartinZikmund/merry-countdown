@@ -24,6 +24,10 @@ Czech declines names, and the app does not try to. Two ways out:
   The wish letter does this for the gift-bringer: `LetterDear_*` and `LetterSent_*`, picked by
   `GiftBringer`.
 
+A new gift-bringer is a `GiftBringer` value plus `GiftBringer_*` (nominative), `LetterDear_*`
+(vocative) and `LetterSent_*` (dative) in both languages. `ResourceStringsTests` fails until all
+six exist. Settings store the name, not the number, so the order of the enum doesn't matter.
+
 ## Czech house style
 
 - Kids' text uses tykání and no gender: no `přál(a)`, `zapomněl(a)`. Grown-ups' text uses vykání.
