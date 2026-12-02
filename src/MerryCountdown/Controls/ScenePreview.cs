@@ -65,7 +65,10 @@ public sealed partial class ScenePreview : Grid
         {
             BitmapImage image = new();
             await image.SetSourceAsync(new MemoryStream(png).AsRandomAccessStream());
-            _image.Source = image;
+            if (SceneId == id)
+            {
+                _image.Source = image;
+            }
         }
     }
 }
