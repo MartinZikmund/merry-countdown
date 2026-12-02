@@ -400,6 +400,19 @@ public class PhotoFeatureViewModelTests
     }
 
     [TestMethod]
+    public async Task SceneMenu_PhotosCover_FollowsTheSlideshow()
+    {
+        var (vm, _, _, _) = CreateCountdown(true, "a", "b");
+        vm.ViewLoaded();
+        await vm.SelectSceneCommand.ExecuteAsync(PhotosOption(vm));
+        var first = PhotosOption(vm).Photo;
+
+        vm.Backdrop.Next();
+
+        PhotosOption(vm).Photo.Should().NotBeSameAs(first).And.BeSameAs(vm.Backdrop.Photo);
+    }
+
+    [TestMethod]
     public async Task SceneMenu_Photos_WithPhotos_BecomesTheSceneAndTurnsThemOn()
     {
         var (vm, family, nav, _) = CreateCountdown(true, "a");
