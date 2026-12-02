@@ -112,6 +112,7 @@ public partial class CountdownViewModel : ViewModelBase
         _family.Changed += OnFamilyChanged;
         _fullVersion.Changed += OnFamilyChanged;
         _shakes.Shaken += OnShaken;
+        Backdrop.PropertyChanged += OnBackdropChanged;
         Reload();
     }
 
@@ -122,6 +123,7 @@ public partial class CountdownViewModel : ViewModelBase
         _family.Changed -= OnFamilyChanged;
         _fullVersion.Changed -= OnFamilyChanged;
         _shakes.Shaken -= OnShaken;
+        Backdrop.PropertyChanged -= OnBackdropChanged;
     }
 
     public void Refresh() => Sign.Update(_clock.Now, _family.Settings);
@@ -234,6 +236,15 @@ public partial class CountdownViewModel : ViewModelBase
     }
 
     private void OnFamilyChanged(object? sender, EventArgs e) => Reload();
+
+    // Keeps the Photos tile showing the photo that's on screen as the slideshow moves on.
+    private void OnBackdropChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PhotoBackdrop.Photo) && Scenes.Count > 0 && Scenes[^1] is { Id: PhotosOptionId } photos)
+        {
+            Scenes[^1] = photos with { Photo = Backdrop.LoadCover() };
+        }
+    }
 
     private void Reload()
     {
