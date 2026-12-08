@@ -33,6 +33,7 @@ public static class Program
 		{
 			adapter = LaunchArgumentsOverride.Apply(adapter, Path.Combine(adapter.ApplicationDataRootPath, "LocalState", "launch-arguments.txt"));
 			Log(logPath, $"Starting on {adapter.DeviceFamily} / {adapter.DeviceForm}, arguments \"{adapter.LaunchArguments}\"");
+			ApplyDemoDate(adapter.LaunchArguments, logPath);
 			RunUno(adapter);
 		}
 		catch (Exception ex)
@@ -55,6 +56,21 @@ public static class Program
 			.UseUwp(adapter)
 			.Build()
 			.Run();
+	}
+
+	// "today=2026-12-09" among the launch arguments makes the app believe it's that day, for demo recordings.
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void ApplyDemoDate(string arguments, string logPath)
+	{
+		foreach (var part in arguments.Split([' ', '&', ';'], StringSplitOptions.RemoveEmptyEntries))
+		{
+			if (part.StartsWith("today=", StringComparison.OrdinalIgnoreCase)
+				&& DateOnly.TryParseExact(part["today=".Length..], "yyyy-MM-dd", out var today))
+			{
+				MerryCountdown.Services.SystemClock.DemoToday = today;
+				Log(logPath, $"Demo date {today:yyyy-MM-dd}");
+			}
+		}
 	}
 
 	private static Assembly? ResolveFromAppDirectory(AssemblyLoadContext context, AssemblyName name)

@@ -13,10 +13,18 @@ public sealed class SystemClock : IAppClock
 {
     private readonly TimeSpan _offset = FindOffset();
 
+    /// <summary>Demo recordings only: a head can set this before the app starts to pretend it's another day.</summary>
+    public static DateOnly? DemoToday { get; set; }
+
     public DateTime Now => DateTime.Now + _offset;
 
     private static TimeSpan FindOffset()
     {
+        if (DemoToday is { } today)
+        {
+            return today.ToDateTime(TimeOnly.MinValue) - DateTime.Today;
+        }
+
 #if DEBUG
         // MERRY_FAKE_DATE, or a devdate.txt in LocalFolder for packaged apps that don't inherit the environment.
         var text = Environment.GetEnvironmentVariable("MERRY_FAKE_DATE");
