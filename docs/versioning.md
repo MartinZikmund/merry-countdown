@@ -7,9 +7,13 @@
 
 | Branch | `version.json` | NBGV-computed | Manifest version | Channel |
 |---|---|---|---|---|
-| `main` | next planned minor (e.g. `0.2`) | `0.2.0-dev.{height}` | `0.2.0.{height}` | Dev |
-| `release/v0.1` | `0.1` | `0.1.0`, `0.1.1`, … | `0.1.0.0`, `0.1.1.0`, … | Prod |
-| `feature/*` | inherited from main | `0.2.0-dev.{height}+{sha}` | (not packaged) | Dev |
+| `main` | next planned minor with a prerelease tag (e.g. `0.2-dev`) | `0.2.{height}-dev` | `0.2.{height}.0` | Dev |
+| `release/v0.2` | `0.2` (written by `nbgv prepare-release`) | `0.2.{height}`, then +1 per fix | `0.2.{height}.0` | Prod |
+| `feature/*` | inherited from main | `0.2.{height}-dev+{sha}` | (not packaged) | Dev |
+
+The last number is the **git height**: commits since `version.json`'s minor changed. It restarts when `main` moves to
+the next minor, but **not** when a release branch is cut, so a release carries on from `main`'s count. 0.3 shipped as
+`0.3.60` because `main` had 60 commits on 0.3 when it was cut. Gaps are fine: stores only need the number to go up.
 
 `publicReleaseRefSpec` matches `release/v{minor}` only, so main can never produce a stable version by accident. `firstUnstableTag` is `dev`.
 
@@ -54,17 +58,17 @@ git push origin main release/v{current}
 
 ### Building releases
 
-Push to `release/v0.2` → packaging workflows fire (subject to the public/private gate) → Prod identity, Store-signed → Android auto-publishes to Play Production, iOS auto-uploads to TestFlight (manual review submission), Windows produces a `.msixupload` for manual Partner Center upload → `tag-release.yml` pushes `v0.2.0` after all three succeed.
+Push to `release/v0.2` → packaging workflows fire (subject to the public/private gate) → Prod identity, Store-signed → Android auto-publishes to Play Production, iOS auto-uploads to TestFlight (manual review submission), Windows produces a `.msixupload` for manual Partner Center upload → `tag-release.yml` pushes `v0.2.{height}` after all three succeed.
 
 ### Patching a release
 
-Commit fix to `release/v0.2`. NBGV bumps patch (`0.2.1`). Same workflows fire, new tag.
+Commit fix to `release/v0.2`. NBGV bumps the last number by one per commit. Same workflows fire, new tag.
 
 If the fix also belongs on main: cherry-pick or merge `release/v0.2` → main.
 
 ### Mainline development
 
-Push to main. NBGV stamps `0.3.0-dev.{height}` (assuming the most recent cut bumped main to 0.3). Workflows produce Dev-identity artifacts; nothing is published anywhere.
+Push to main. NBGV stamps `0.3.{height}-dev` (assuming the most recent cut bumped main to 0.3). Workflows produce Dev-identity artifacts; nothing is published anywhere.
 
 ### Major version bump
 
@@ -83,7 +87,7 @@ Set `version.json` on main to `1.0` manually instead of running `prepare-release
 
 ## Why is build `0.X.0-dev.5` instead of `0.X.0`?
 
-Because the branch isn't a release branch. NBGV's `publicReleaseRefSpec` only matches `^refs/heads/release/v\d+\.\d+$`. The `-dev.{height}` suffix indicates a prerelease build with the commit-height since the last `version.json` bump.
+Because the branch isn't a release branch. NBGV's `publicReleaseRefSpec` only matches `^refs/heads/release/v\d+\.\d+$`. The `-dev` suffix marks a prerelease build.
 
 ## Why is the Dev app a separate install from the Store version?
 
