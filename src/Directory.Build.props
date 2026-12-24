@@ -9,9 +9,6 @@
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
         <WarningsAsErrors>True</WarningsAsErrors>
 
-        <!-- Uno 7 packages are built against WinRT.Runtime 2.3.1, newer than the SDK default projection (CS1705). -->
-        <WindowsSdkPackageVersion Condition="$(TargetFramework.Contains('windows10.0.26100'))">10.0.26100.87</WindowsSdkPackageVersion>
-
         <UnoFeatures>
             Hosting;
             Logging;

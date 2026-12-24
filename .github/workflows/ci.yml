@@ -9,7 +9,7 @@ on:
 env:
   # App Configuration
   APP_NAME: MerryCountdown
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   SOLUTION_FILE: src/MerryCountdown.slnx
   PROJECT_PATH: src/MerryCountdown
   PROJECT_FILE: src/MerryCountdown/MerryCountdown.csproj

@@ -106,7 +106,7 @@ drawn with SkiaSharp, so the snow falls the same everywhere.
 
 ## Build from source
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The Uno.Sdk version is pinned in
+You need the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). The Uno.Sdk version is pinned in
 [`global.json`](global.json) and restores from NuGet on its own.
 
 ```bash
@@ -115,7 +115,7 @@ cd merry-countdown
 dotnet tool restore
 
 # Desktop (Windows, macOS, Linux): the quickest head to build
-dotnet run --project src/MerryCountdown/MerryCountdown.csproj -f net10.0-desktop
+dotnet run --project src/MerryCountdown/MerryCountdown.csproj -f net11.0-desktop
 
 # Unit tests
 dotnet test tests/MerryCountdown.Core.Tests/MerryCountdown.Core.Tests.csproj
@@ -126,11 +126,11 @@ The same project builds the other heads when you swap the target framework:
 
 | Target framework | Platform | Also needs |
 | --- | --- | --- |
-| `net10.0-desktop` | Windows, macOS, Linux | Nothing else |
-| `net10.0-browserwasm` | WebAssembly | Nothing else |
-| `net10.0-windows10.0.26100` | Windows (WinAppSDK) | Windows and the Windows SDK |
-| `net10.0-android` | Android | The Android workload |
-| `net10.0-ios` | iPhone and iPad | The iOS workload and a Mac |
+| `net11.0-desktop` | Windows, macOS, Linux | Nothing else |
+| `net11.0-browserwasm` | WebAssembly | Nothing else |
+| `net11.0-windows10.0.26100` | Windows (WinAppSDK) | Windows and the Windows SDK |
+| `net11.0-android` | Android | The Android workload |
+| `net11.0-ios` | iPhone and iPad | The iOS workload and a Mac |
 
 Always pass `-f`. More in [docs/building.md](docs/building.md), and the rest of the docs are indexed in
 [docs/README.md](docs/README.md).
@@ -150,8 +150,8 @@ bigger than a small fix, an issue first saves us both some wrapping paper.
 
 Built from [uno-app-template](https://github.com/MartinZikmund/uno-app-template). Fonts are
 [Baloo 2](https://github.com/EkType/Baloo2) and [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand), both
-under the SIL Open Font License (`src/MerryCountdown/Assets/Fonts`). The settings controls are a temporary source copy
-from the [Windows Community Toolkit](https://github.com/CommunityToolkit/Windows), MIT licensed.
+under the SIL Open Font License (`src/MerryCountdown/Assets/Fonts`). The settings controls come from the
+[Windows Community Toolkit](https://github.com/CommunityToolkit/Windows).
 
 ## License
 
