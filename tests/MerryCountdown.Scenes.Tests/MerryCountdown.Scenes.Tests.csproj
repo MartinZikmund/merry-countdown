@@ -13,7 +13,7 @@
     <ProjectReference Include="..\..\src\MerryCountdown.Scenes\MerryCountdown.Scenes.csproj" />
     <PackageReference Include="FluentAssertions" Version="8.12.1" />
     <PackageReference Include="SkiaSharp" Version="4.158.1" />
-    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.158.1" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32" Version="4.159.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.158.1" />
   </ItemGroup>
 
