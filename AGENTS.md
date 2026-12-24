@@ -13,7 +13,7 @@ behind `IParentGateService`.
 
 - `SkiaSharp.Views.Uno.WinUI` has no Uno 7 runtime build: Uno heads draw through `SKCanvasElement`, WinUI through `SkiaSharp.Views.WinUI`. Only `Controls/SceneCanvas.cs` knows this.
 - `WINAPPSDK` is defined in the head's csproj. It isn't a built-in constant, so don't use it in Core.
-- `SettingsControls/` is a source copy compiled into the head, because `dotnet build` can't build a WinUI class library with XAML. Delete it once the toolkit ships for Uno 7.
+- Toolkit 9 has separate packages: `CommunityToolkit.Uno.*` for the Uno targets, `CommunityToolkit.WinUI.*` for Windows. Reference both, with an `IsWinAppSdk` condition. The Uno ones come from the feed in `nuget.config`.
 - Don't name embedded files `x.en.json`: MSBuild treats `en` as a culture and moves them to a satellite assembly.
 
 ## Conventions
@@ -51,10 +51,10 @@ reference (PowerShell; the WinUI TFM is the `*-windows*` entry in
 
 ```powershell
 # 1. Build the Windows head
-dotnet build src/MerryCountdown/MerryCountdown.csproj -f net10.0-windows10.0.26100 -c Debug
+dotnet build src/MerryCountdown/MerryCountdown.csproj -f net11.0-windows10.0.26100 -c Debug
 
 # 2. Launch packaged + detached (returns AUMID + PID; stays non-blocking so you can automate)
-$out = Join-Path (Get-Location) "src\MerryCountdown\bin\Debug\net10.0-windows10.0.26100"   # run from the worktree you mean
+$out = Join-Path (Get-Location) "src\MerryCountdown\bin\Debug\net11.0-windows10.0.26100"   # run from the worktree you mean
 $app = winapp run $out --exe MerryCountdown.exe --detach --json | ConvertFrom-Json
 $AppPid = $app.ProcessId
 
@@ -95,10 +95,10 @@ actually render before reporting it done.
 dotnet tool restore                                                  # once after cloning (XAML Styler)
 
 # Build a head (TFM is per-platform; WinUI TFM is the *-windows* entry in the csproj)
-dotnet build src/MerryCountdown/MerryCountdown.csproj -f net10.0-desktop
-dotnet build src/MerryCountdown/MerryCountdown.csproj -f net10.0-windows10.0.26100
+dotnet build src/MerryCountdown/MerryCountdown.csproj -f net11.0-desktop
+dotnet build src/MerryCountdown/MerryCountdown.csproj -f net11.0-windows10.0.26100
 
-# Run the unit tests (MSTest on Microsoft.Testing.Platform, net10.0)
+# Run the unit tests (MSTest on Microsoft.Testing.Platform, net11.0)
 dotnet test tests/MerryCountdown.Core.Tests/MerryCountdown.Core.Tests.csproj
 ```
 
@@ -116,6 +116,6 @@ under **`MerryCountdown.Core.Tests`** — keep testable code there so it stays h
 - **XAML formatting is CI-enforced.** Run `dotnet xstyler -c Settings.XamlStyler -r -d ./src` before
   committing XAML, or the **XAML Style Check** workflow fails the PR.
 - **Report Uno divergences upstream.** WinUI is the reference behavior. If during development you find
-  something that's buggy or behaves differently on an Uno target (e.g. `net10.0-desktop`) than on
+  something that's buggy or behaves differently on an Uno target (e.g. `net11.0-desktop`) than on
   WinUI, point it out and offer to file an issue at [`unoplatform/uno`](https://github.com/unoplatform/uno)
   (with a minimal repro and the affected target). Don't open it silently — confirm with the user first.

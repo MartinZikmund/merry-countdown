@@ -24,7 +24,7 @@ The `merge` job's artifact, `MerryCountdown_<version>_<channel>.msixupload`, is 
 2. Passes `/p:Platform` to the restore too. The platform picks `Properties/PublishProfiles/win-<platform>.pubxml`, which
    turns trimming and ReadyToRun on; without it the trimmer is never restored and the build silently ships an untrimmed
    package. A step fails the job if no ILLink output exists. That restore's global `TargetFramework` also reaches the
-   `net10.0`-only Scenes project, so the workflow restores Scenes again on its own.
+   `net11.0`-only Scenes project, so the workflow restores Scenes again on its own.
 3. Checks the built package's manifest: the version must be `X.Y.Z.0` (the Store rejects a non-zero revision), and a
    Prod package must carry the Store name and publisher above.
 4. On x64, signs a throwaway copy with a generated certificate, installs it next to the Windows App Runtime it depends
@@ -45,7 +45,7 @@ All in `src/MerryCountdown/MerryCountdown.csproj`, for the WinAppSDK head only:
 
 | Setting | Why |
 |---|---|
-| `WindowsAppSDKSelfContained=false` | The Windows App Runtime is a framework package the Store installs once, not a copy in every app. |
+| `WindowsAppSDKSelfContained` not set | Uno.Sdk then leaves the Windows App Runtime out: the Store installs it once as a framework package. |
 | `TrimMode=partial` | Full trimming strips what XAML reaches through WinRT: `{markup:Localize}`, converters, `{Binding}` sources. |
 | `TrimmerRoots.xml` | Keeps `Microsoft.UI.Xaml.Markup`. Without it the trimmed package crashes at launch with `0xc000027b`. |
 | `PrunePackageReference` for Windows ML | `Microsoft.WindowsAppSDK.ML` and `Microsoft.Windows.AI.MachineLearning` ship ~40 MB of unused natives. Remove the prunes if the app ever uses Windows ML. |

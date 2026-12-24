@@ -24,14 +24,14 @@ on:
 env:
   # App Configuration
   APP_NAME: MerryCountdown
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   SOLUTION_FILE: src/MerryCountdown.slnx
   PROJECT_PATH: src/MerryCountdown
   PROJECT_FILE: src/MerryCountdown/MerryCountdown.csproj
-  IOS_TARGET_FRAMEWORK: net10.0-ios
-  # The workload set pins the iOS workload, and with it the one Xcode it builds with (27.2 for 10.0.115).
+  IOS_TARGET_FRAMEWORK: net11.0-ios
+  # The workload set pins the iOS workload, and with it the one Xcode it builds with (27.3 for 11.0.101.2).
   # App Store Connect warns about uploads built with an iOS SDK older than the current one (ITMS-90725).
-  WORKLOAD_SET: 10.0.115
+  WORKLOAD_SET: 11.0.101.2
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.channel }}

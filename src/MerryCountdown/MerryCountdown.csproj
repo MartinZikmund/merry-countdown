@@ -1,11 +1,11 @@
 <Project Sdk="Uno.Sdk">
     <PropertyGroup>
         <TargetFrameworks>
-            net10.0-android;
-            net10.0-ios;
-            net10.0-windows10.0.26100;
-            net10.0-desktop;
-            net10.0-browserwasm;
+            net11.0-android;
+            net11.0-ios;
+            net11.0-windows10.0.26100;
+            net11.0-desktop;
+            net11.0-browserwasm;
         </TargetFrameworks>
 
         <OutputType>Exe</OutputType>
@@ -14,7 +14,7 @@
         <!-- Application metadata -->
         <ApplicationPublisher>Martin Zikmund</ApplicationPublisher>
         <Description>A joyful Christmas countdown, advent calendar and wish list for kids and families.</Description>
-        <UnoFeatures>$(UnoFeatures);SkiaRenderer</UnoFeatures>
+        <UnoFeatures>$(UnoFeatures);Skia</UnoFeatures>
         <!-- Uno.Sdk turns Skia off on WinAppSDK unless asked; SceneCanvas draws through SkiaSharp.Views.WinUI there. -->
         <UnoEnableSkiaOnWinAppSdk>true</UnoEnableSkiaOnWinAppSdk>
         <!-- iOS renders through WebGPU, with Skia as the fallback. See docs/ios-renderer.md. -->
@@ -69,6 +69,15 @@
         <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" />
     </ItemGroup>
 
+    <!-- Toolkit 9 ships separate packages for Windows and for the Uno targets. -->
+    <ItemGroup Condition="'$(IsWinAppSdk)' == 'true'">
+        <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(IsWinAppSdk)' != 'true'">
+        <PackageReference Include="CommunityToolkit.Uno.Controls.SettingsControls" />
+    </ItemGroup>
+
     <ItemGroup>
         <ProjectReference Include="..\MerryCountdown.Scenes\MerryCountdown.Scenes.csproj" />
         <ProjectReference Include="..\MerryCountdown.Core\MerryCountdown.Core.csproj" />
@@ -98,9 +107,6 @@
     </ItemGroup>
 
     <PropertyGroup Condition="'$(IsWinAppSdk)' == 'true'">
-        <!-- The Store installs the Windows App Runtime as a framework package instead of bundling it. -->
-        <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
-
         <!-- Full trimming strips what XAML reaches through WinRT: the Localize extension, converters and {Binding} sources. -->
         <TrimMode>partial</TrimMode>
     </PropertyGroup>

@@ -17,11 +17,11 @@ selects which one:
 
 | TFM | Platform | Prerequisites |
 |---|---|---|
-| `net10.0-desktop` | Cross-platform desktop (Windows, macOS, Linux), Skia-rendered | None beyond the .NET SDK — the fastest head to build |
-| `net10.0-browserwasm` | WebAssembly | None beyond the .NET SDK |
-| `net10.0-windows10.0.26100` | Windows, WinAppSDK | Windows + the Windows SDK |
-| `net10.0-android` | Android | Android workload |
-| `net10.0-ios` | iOS | iOS workload, and a Mac to build against |
+| `net11.0-desktop` | Cross-platform desktop (Windows, macOS, Linux), Skia-rendered | None beyond the .NET SDK — the fastest head to build |
+| `net11.0-browserwasm` | WebAssembly | None beyond the .NET SDK |
+| `net11.0-windows10.0.26100` | Windows, WinAppSDK | Windows + the Windows SDK |
+| `net11.0-android` | Android | Android workload |
+| `net11.0-ios` | iOS | iOS workload, and a Mac to build against |
 
 Prefer a single-target build. The default multi-target build pulls the Android SDK, which fails on
 network-restricted machines and is rarely what you want while iterating.
@@ -30,11 +30,11 @@ network-restricted machines and is rarely what you want while iterating.
 
 ```bash
 # Cross-platform desktop — the quickest feedback loop
-dotnet build src/MerryCountdown/MerryCountdown.csproj -f net10.0-desktop
-dotnet run   --project src/MerryCountdown/MerryCountdown.csproj -f net10.0-desktop
+dotnet build src/MerryCountdown/MerryCountdown.csproj -f net11.0-desktop
+dotnet run   --project src/MerryCountdown/MerryCountdown.csproj -f net11.0-desktop
 
 # Windows (WinAppSDK)
-dotnet build src/MerryCountdown/MerryCountdown.csproj -f net10.0-windows10.0.26100
+dotnet build src/MerryCountdown/MerryCountdown.csproj -f net11.0-windows10.0.26100
 ```
 
 `-f` is mandatory on `dotnet run`. Without it you get the WebAssembly head.
@@ -46,7 +46,7 @@ the command line — no Visual Studio. It needs the [`winapp`](https://www.nuget
 CLI (`winget install Microsoft.WinAppCli`):
 
 ```powershell
-$out = Join-Path (Get-Location) "src\MerryCountdown\bin\Debug\net10.0-windows10.0.26100"
+$out = Join-Path (Get-Location) "src\MerryCountdown\bin\Debug\net11.0-windows10.0.26100"
 $app = winapp run $out --exe MerryCountdown.exe --detach --json | ConvertFrom-Json   # non-blocking
 $AppPid = $app.ProcessId
 

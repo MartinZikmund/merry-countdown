@@ -25,11 +25,11 @@ on:
 env:
   # App Configuration
   APP_NAME: MerryCountdown
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   SOLUTION_FILE: src/MerryCountdown.slnx
   PROJECT_PATH: src/MerryCountdown
   PROJECT_FILE: src/MerryCountdown/MerryCountdown.csproj
-  ANDROID_TARGET_FRAMEWORK: net10.0-android
+  ANDROID_TARGET_FRAMEWORK: net11.0-android
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.channel }}

@@ -11,7 +11,7 @@ that. Build it in Release; run one memory scenario per process so one doesn't in
 
 ```powershell
 dotnet build tools/SceneBench/SceneBench.csproj -c Release
-$bench = "tools/SceneBench/bin/Release/net10.0/SceneBench.dll"
+$bench = "tools/SceneBench/bin/Release/net11.0/SceneBench.dll"
 
 dotnet $bench frames 2000 frames.csv          # every scene, confetti and a photo, 1080p and 4K, Calm motion on and off
 dotnet $bench memory swap memory-swap.csv     # one scenario: steady, swap, swap-dispose, swap-slot, resize, photos, photos-dispose, taps
