@@ -5,8 +5,8 @@
 - **`docs/<topic>.md`** — one page per topic. Feature documentation goes here, always.
 - **`docs/README.md`** — the index. Add one line for every new page, under the right heading, in
   alphabetical order within that group.
-- **`README.md`** — the repository's front door: what the template is, a linked feature list, how
-  to adopt it, and a quickstart. It is **not** a manual.
+- **`README.md`** — introduce Merry Countdown, highlight what families can do with it, and show
+  where to get the app or how to build it from source.
 
 ## The rule
 
@@ -14,16 +14,16 @@
 
 1. Write `docs/<topic>.md`.
 2. Add one line to `docs/README.md`.
-3. Only if the feature belongs in the headline list, add a row to README's "What's in the box"
-   table — a sentence and a link, never the explanation itself.
+3. If the feature belongs in [What's inside](../../README.md#whats-inside), add a short bullet
+   with a link to the topic page.
 
 **Why:** every feature branch that appends to README edits the same region of the same file, so
 each one conflicts with every other and with `main`. Eight open pull requests once had to be
 hand-merged for exactly this reason. A new file under `docs/` cannot conflict with anything, which
 turns a recurring merge tax into a non-event.
 
-`## Versioning` in README is the shape to copy: a short paragraph that links to
-[`docs/versioning.md`](../../docs/versioning.md) and stops.
+See how [Build from source](../../README.md#build-from-source) links to
+[`docs/building.md`](../../docs/building.md) for platform-specific instructions.
 
 ## Naming
 
